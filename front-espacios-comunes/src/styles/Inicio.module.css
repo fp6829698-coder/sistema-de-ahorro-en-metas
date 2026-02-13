@@ -1,0 +1,134 @@
+/* Carrusel general */
+.carousel {
+  top: 40px;
+  left: 10%;
+  width: 80%;
+  max-height: 500px;
+  overflow: hidden;
+  border-radius: 16px;
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* Imagen de cada slide */
+.bannerImg {
+  height: 600px;
+  object-fit: cover;
+  transition: transform 6s ease; /* efecto sutil */
+}
+
+.carousel-item.active .bannerImg {
+  transform: scale(1.05); /* zoom suave para dar dinamismo */
+}
+
+/* Estilo del texto dentro del banner */
+.caption {
+  background: rgba(0, 0, 0, 0.55); 
+  padding: 20px 30px;
+  border-radius: 12px;
+  bottom: 15%;
+  max-width: 70%;
+  margin: 0 auto;
+  animation: fadeInUp 1s ease forwards;
+}
+
+.caption h3 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-shadow: 3px 3px 8px rgba(0,0,0,0.8);
+}
+
+.caption p {
+  font-size: 1.2rem;
+  color: #f1f1f1;
+  margin-top: 10px;
+}
+
+/* Botones de navegación */
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+  background-color: rgba(0, 0, 0, 0.65);
+  border-radius: 50%;
+  padding: 14px;
+  transition: background 0.3s ease;
+}
+
+.carousel-control-prev-icon:hover,
+.carousel-control-next-icon:hover {
+  background-color: rgba(0, 123, 255, 0.8);
+}
+
+/* Indicadores (los puntitos de abajo) */
+.carousel-indicators [data-bs-target] {
+  background-color: #ccc;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.carousel-indicators .active {
+  background-color: #007bff;
+  width: 14px;
+  height: 14px;
+}
+
+/* Animación de entrada de texto */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsivo */
+@media (max-width: 992px) {
+  .bannerImg {
+    height: 450px;
+  }
+  .caption h3 {
+    font-size: 2rem;
+  }
+  .caption p {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .bannerImg {
+    height: 350px;
+  }
+  .caption {
+    max-width: 85%;
+    padding: 15px 20px;
+    bottom: 10%;
+  }
+  .caption h3 {
+    font-size: 1.6rem;
+  }
+  .caption p {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .bannerImg {
+    height: 280px;
+  }
+  .caption {
+    padding: 10px 15px;
+    bottom: 8%;
+  }
+  .caption h3 {
+    font-size: 1.3rem;
+  }
+  .caption p {
+    font-size: 0.8rem;
+  }
+}

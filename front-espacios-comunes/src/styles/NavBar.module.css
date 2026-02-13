@@ -1,0 +1,160 @@
+/* Reset y estilo base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background: #ffffff;
+  color: #ffffff;
+}
+
+/* ---------- HEADER ---------- */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(135deg, #f2f2f2, #293a52);
+  padding: 10px 20px;
+  position: relative;  /* ✅ fijo arriba */
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2000;    /* ✅ más alto que cualquier imagen */
+  border-bottom: 3px solid #000;
+}
+
+/* ---------- LOGO ---------- */
+.Logo {
+  width: 330px;
+  height: 70px;
+  border-radius: 0;      
+  border: none;          
+  object-fit: cover;    
+  transition: transform 0.3s ease;
+}
+
+.Logo:hover {
+  transform: scale(1.1);
+}
+
+/* ---------- NAV OPCIONES ---------- */
+nav.opciones {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.Nav_Enlace {
+  color: #000000;
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  position: relative;
+}
+
+.Nav_Enlace:hover {
+  color: #ff0000;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* ---------- MENU DESPLEGABLE ---------- */
+.container {
+  display: none;
+}
+
+.container.open {
+  display: block;
+  width: 250px;
+  height: calc(100vh - 70px);
+  position: fixed;  /* ✅ para que no dependa del flujo del header */
+  top: 70px;
+  left: 0;
+  background: linear-gradient(190deg, #f2f2f2, #293a52);
+  padding: 30px 20px;
+  transform: translateX(0);
+  transition: transform 0.5s ease;
+  z-index: 1999; /* ✅ debajo del header pero encima de imágenes */
+}
+
+/* Título dentro del menú */
+.h1nav {
+  
+  background: linear-gradient(30deg, #4c43cf, rgba(136, 14, 79, 0.3));
+  color: #fbfdce;
+  font-size: 22px;
+  font-weight: bold;
+  padding: 20px;
+  text-transform: uppercase;
+  text-align: center;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+/* Links dentro del menú lateral */
+.continerA {
+  display: block;
+  color: #000000;
+  padding: 12px 15px;
+  text-decoration: none;
+  font-size: 18px;
+  letter-spacing: 1px;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+.continerA:hover {
+  color: #ff0000;
+  background: rgba(255, 255, 255, 0.05);
+  padding-left: 25px;
+}
+
+/* ---------- INPUT OCULTO ---------- */
+.Nav_input {
+  display: none;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media screen and (max-width: 768px) {
+  .opciones {
+    display: none; /* escondemos las opciones grandes */
+  }
+
+  .Nav_Enlace {
+    display: block;
+    margin: 10px auto;
+    text-align: center;
+    font-size: 1.1rem;
+  }
+
+  .Logo {
+    margin-left: auto;
+  }
+
+  .container.open {
+    width: 200px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .Logo {
+    width: 60px;
+    height: 60px;
+  }
+
+  .h1nav {
+    font-size: 18px;
+    padding: 15px;
+  }
+
+  .continerA {
+    font-size: 16px;
+    padding: 10px 12px;
+  }
+}
